@@ -32,6 +32,23 @@ asset fields usable in every self-service form you build.
 | `categories.json` | **10 device categories** with EN + DE descriptions, each naming its icon |
 | `icons/` | **10 neutral category icons** (PNG) |
 
+### Quick start
+
+1. Download `models.json` and `categories.json`, or let your import script fetch them for you (see *Keeping the catalog current in the import script*).
+2. Match the raw model string your source reports (Intune, SCCM, Apple order code, or your own source) against the `key_model_*` fields.
+3. Import the matched devices into au2mator Asset Management with the clean manufacturer, category, and description.
+
+### FAQ
+
+**Is the data free?** Yes. The repository is public and licensed under [MIT](LICENSE). [`NOTICE.md`](NOTICE.md) adds an explicit grant of EU database rights over the data files.
+
+**Which source systems are supported?** The `key_model_*` fields map the raw model strings of Intune, SCCM, and Apple order codes to one canonical model. `key_model_custom1` to `custom3` are free for your own sources.
+
+**Can I use the data without au2mator?** Yes. `models.json` and `categories.json` are plain JSON files, so you can use them in your own import.
+
+**Does the repository contain product photos?** No. Models carry a *link* to the manufacturer's own image, with the official source page and the date it was checked. Manufacturer images are never hosted here.
+
+**How do I add a missing model?** Open a pull request. Contributions are accepted under the same licence, see *Contributing*.
 ### `models.json`
 
 Structured as manufacturer → category → models:
@@ -174,11 +191,18 @@ UTF-8 encoded.
 - Image links exist for all Apple models and a few others; models without
   one are rendered by the portal with their category icon
 
+## Before you run the import script
+
+`itam_ImportIntuneDevices.ps1` imports devices from Intune into au2mator Asset Management. It reads its secrets from an **Azure Key Vault** at runtime, so no credentials are stored in the script. Before the first run, edit the settings at the top of the script and the `getSecrets` region:
+
+- `$a2m_AZKeyVaultName`: the name of your Key Vault.
+- The `<secret-name-...>` placeholders: the names of your secrets for the Entra app registration (client ID and secret), the Intune app registration (client ID and certificate name; it needs the `DeviceManagementManagedDevices.Read.All` permission), and the au2mator API key.
+- `$au2mator_BaseURL`: the base URL of your au2mator API.
+- `$BAseDir` and the log paths.
+
 ## Status
 
-The import scripts themselves are not published here yet. This repository
-currently provides the master data they consume. If you are building your
-own import against the au2mator ITAM API, this data is usable as-is.
+This repository provides the master data and the import script for Intune devices. If you are building your own import against the au2mator ITAM API, the master data is usable as-is.
 
 ## Licence
 

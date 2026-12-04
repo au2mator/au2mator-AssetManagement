@@ -3,16 +3,16 @@
 $a2m_Environment = "local"          # local | AAHybrid | AAnoHybrid
 $a2m_LogLevel = "INFO"              # DEBUG | INFO | WARNING | ERROR
 $a2m_LogLocation = "Local"             # Local | Hybrid | Azure
-$a2m_LogPath = "H:\_au2mator\_Repos\au2mator-AssetManagement\LOGS\TASKS"
-$a2m_LogFileName = "TASK_0011_SyncEntraAssets"
+$a2m_LogPath = "C:\au2mator\AssetManagement\LOGS\TASKS"
+$a2m_LogFileName = "SyncEntraAssets"
 $global:a2m_AZKVResponse = $null
 $a2m_AZKeyVaultEnvironment = "Hybrid"    # Hybrid | OnPrem | Azure
 $a2m_AZKeyVaultEnvironmentHybrid = "AzureArc" #AzureArc | AzureVM
-$a2m_AZKeyVaultName = "msc-kv-automation"
+$a2m_AZKeyVaultName = "<your-key-vault-name>"   # name of your Azure Key Vault that holds the secrets used below
 
 
-$BAseDir = "H:\_au2mator\_Repos\au2mator-AssetManagement"
-$LogFileForUnknownDevices = "H:\_au2mator\_Repos\au2mator-AssetManagement\LOGS\TASKS\UnknownDevices.log"
+$BAseDir = "C:\au2mator\AssetManagement"
+$LogFileForUnknownDevices = "C:\au2mator\AssetManagement\LOGS\TASKS\UnknownDevices.log"
 
 
 #endregion Environment
@@ -562,20 +562,21 @@ function Get-CategoryIconBase64 {
 
 
 #region getSecrets
-$Entra_AppReg_clientID = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "AppReg-appscoteamsonboarding-ClientID"
-$Entra_AppReg_Clientsecret = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "AppReg-appscoteamsonboarding-ClientSecret"
+# Replace the <placeholders> with the names of the secrets in your own Azure Key Vault.
+$Entra_AppReg_clientID = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "<secret-name-entra-app-clientid>"
+$Entra_AppReg_Clientsecret = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "<secret-name-entra-app-clientsecret>"
 $Entra_AppReg_tenantID = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "Azure-TenantID"
 
 
 #App Reg to Read Intune Devices
 # DeviceManagementManagedDevices.Read.All
-$Intune_AppReg_ClientID = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "AppReg-viepaps34appau2matorassetmanagement-ClientID"
+$Intune_AppReg_ClientID = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "<secret-name-intune-app-clientid>"
 $Intune_AppReg_TenantID = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "Azure-TenantID"
-$Intune_AppReg_CertName = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "AppReg-viepaps34appau2matorassetmanagement-CertName"
+$Intune_AppReg_CertName = Get-AZKeyVaultSecret -KeyVaultName $a2m_AZKeyVaultName -SecretName "<secret-name-intune-app-certname>"
 
 
-$a2m_API_Key = Get-AZKeyVaultSecret  -SecretName "au2mator-API-Key-AssetImport-DEMO" -KeyVaultName $a2m_AZKeyVaultName
-$au2mator_BaseURL = "https://viepaps34:444/api"
+$a2m_API_Key = Get-AZKeyVaultSecret  -SecretName "<secret-name-au2mator-api-key>" -KeyVaultName $a2m_AZKeyVaultName
+$au2mator_BaseURL = "https://<your-au2mator-server>/api"   # base URL of your au2mator API
 $au2mator_Header = @{
     'Content-Type' = "application/json"
     'X-Api-Key'    = "$a2m_API_Key"     
